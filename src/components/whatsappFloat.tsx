@@ -1,22 +1,18 @@
-import WhatsAppIcon from '@/assets/whatsappicon.svg'
+import { MessageCircle } from 'lucide-react'
 
-const WhatsAppButton = () => {
+import { WHATSAPP_URL } from '@/lib/site'
+
+export default function WhatsAppButton() {
   return (
     <a
-      href="https://wa.me/5575991181035"
+      href={WHATSAPP_URL}
       target="_blank"
       rel="noopener noreferrer"
-      className="fixed bottom-16 right-8 z-50 animate-bounce rounded-full bg-[#25d366] p-2 drop-shadow-md transition-all hover:bg-green-500 md:bottom-2 md:p-3"
-      role="button"
+      className="whatsapp-float"
+      aria-label="Conversar com a Tapetes & Tal pelo WhatsApp"
     >
-      <img
-        src={WhatsAppIcon}
-        alt="Whatsapp ICON"
-        className="h-8 w-8 md:h-10 md:w-10"
-        loading="lazy"
-      />
+      <MessageCircle size={25} strokeWidth={1.6} />
+      <span>Vamos conversar?</span>
     </a>
   )
 }
-
-export default WhatsAppButton
