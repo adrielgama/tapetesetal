@@ -1,22 +1,41 @@
-export const About = () => {
-  return (
-    <section
-      id="about-us"
-      className="container relative flex flex-col items-center justify-center gap-8 py-12 pt-24"
-    >
-      <h1 className="text-4xl font-bold text-orange-950">Sobre nós</h1>
-      <p className="max-w-4xl text-justify text-gray-600">
-        Fundada em 1996, a Tapetes & Tal é uma líder em fabricação de tapetes de
-        vinil, emborrachados e vulcanizados. Comprometida com a excelência,
-        nossa empresa utiliza tecnologias avançadas e matéria-prima de alta
-        qualidade para garantir a durabilidade e a superioridade de cada
-        produto. Somos reconhecidos pelo nosso compromisso com o
-        profissionalismo, a pontualidade e o respeito nas relações com nossos
-        clientes. Em nossa trajetória, nos dedicamos a oferecer soluções
-        personalizadas, inovadoras e sustentáveis, atendendo às necessidades
-        específicas de cada projeto. Na Tapetes & Tal, o nosso objetivo é
-        superar expectativas, mantendo a tradição de qualidade que nos define.
-      </p>
-    </section>
-  )
-}
+import { ArrowUpRight } from 'lucide-react'
+
+export const About = () => (
+  <section className="about-section section-space" id="about-us">
+    <div className="page-width about-grid" data-reveal>
+      <div className="heritage-year">
+        <p className="eyebrow">DE FEIRA DE SANTANA, COM IDENTIDADE.</p>
+        <span>Desde</span>
+        <strong>
+          1996<span>↗</span>
+        </strong>
+        <p>
+          O tempo passa.
+          <br />O cuidado permanece.
+        </p>
+      </div>
+      <div className="about-copy">
+        <p className="eyebrow">04 — A NOSSA HISTÓRIA</p>
+        <h2>
+          Tradição no fazer.
+          <br />
+          <span>Personalidade no resultado.</span>
+        </h2>
+        <p>
+          A Tapetes & Tal nasceu em 1996 com um propósito que continua o mesmo:
+          transformar materiais de qualidade em tapetes que fazem parte da
+          identidade de cada cliente.
+        </p>
+        <p>
+          Em Feira de Santana, Bahia, produzimos tapetes de vinil, emborrachados
+          e vulcanizados. Unimos experiência de fabricação, atenção ao
+          acabamento e um atendimento próximo, de quem entende que cada marca
+          tem uma história.
+        </p>
+        <a href="#contact" className="text-link">
+          Converse com quem entende do assunto <ArrowUpRight size={17} />
+        </a>
+      </div>
+    </div>
+  </section>
+)

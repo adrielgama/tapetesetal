@@ -1,86 +1,123 @@
-import React, { useState, useEffect } from 'react'
+import { useEffect, useState } from 'react'
+import { X } from 'lucide-react'
 
-import { getCookie, setCookie } from '@/lib/cookies'
+import { CONSENT_KEY, hasAnalyticsConsent, saveConsent } from '@/lib/consent'
+import { getCookie } from '@/lib/cookies'
 
-import { Button } from './ui/button'
-import { Dialog, DialogClose, DialogContent, DialogTrigger } from './ui/dialog'
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogTitle,
+} from './ui/dialog'
 
-const CookieConsent: React.FC = () => {
-  const [isVisible, setIsVisible] = useState(false)
-
+export default function CookieConsent() {
+  const [visible, setVisible] = useState(false)
+  const [details, setDetails] = useState(false)
   useEffect(() => {
-    const cookieConsent = getCookie('cookieConsentTeT')
-    if (!cookieConsent) {
-      setIsVisible(true)
+    try {
+      setVisible(
+        !localStorage.getItem(CONSENT_KEY) && !getCookie('cookieConsentTeT')
+      )
+    } catch {
+      setVisible(true)
     }
+    const open = () => setDetails(true)
+    window.addEventListener('open-privacy', open)
+    return () => window.removeEventListener('open-privacy', open)
   }, [])
-
-  const handleAccept = () => {
-    setCookie('cookieConsentTeT', 'accepted', 365)
-    setIsVisible(false)
+  const choose = (accepted: boolean) => {
+    saveConsent(accepted)
+    setVisible(false)
+    setDetails(false)
   }
-
-  if (!isVisible) {
-    return null
-  }
-
   return (
-    <Dialog>
-      <div className="fixed inset-x-0 bottom-0 z-50 max-w-96  px-4 pb-4 sm:px-6 lg:px-8">
-        <div
-          className="flex flex-col space-y-4 rounded-lg bg-tet-gray-400/95 p-4 text-white shadow-lg md:flex md:items-center md:justify-between md:p-6"
-          data-shadcn="default"
+    <>
+      {visible && (
+        <aside
+          className="cookie-notice"
+          aria-label="Preferências de privacidade"
         >
-          <span className="pb-4 text-justify text-sm">
-            Usamos cookies em nosso site para fornecer a experiência mais
-            relevante, lembrando suas preferências e visitas repetidas. Ao
-            clicar em &quot;Aceitar Cookies&quot;, você concorda com o uso de
-            TODOS os cookies.
-          </span>
-          <div className="flex w-full justify-between gap-2">
-            <DialogTrigger asChild>
-              <Button variant="link">Ver mais</Button>
-            </DialogTrigger>
-            <Button
-              onClick={handleAccept}
-              className="bg-green-200 text-slate-900 hover:bg-green-500 hover:text-white"
-            >
-              Aceitar Cookies
-            </Button>
+          <div>
+            <strong>Sua privacidade importa.</strong>
+            <p>
+              Usamos cookies opcionais para entender a navegação. Você escolhe.
+            </p>
           </div>
-        </div>
-      </div>
-      <DialogContent className="bg-white">
-        <span className="relative m-auto flex w-full max-w-md flex-col rounded-lg bg-white p-8 text-sm shadow-lg">
-          <span className="text-lg font-bold">Termos de Uso dos Cookies</span>
-          <ul className="mt-2 list-none pl-5">
-            Este site utiliza cookies para melhorar a navegação e oferecer uma
-            experiência mais personalizada. Aqui você pode consultar todos os
-            tipos de cookies que usamos:
-            <li>
-              ✓ Cookies Essenciais: São necessários para o funcionamento do
-              site.
-            </li>
-            <li>
-              ✓ Cookies de Desempenho: Ajudam a entender como os visitantes
-              interagem com o site.
-            </li>
-            <li>
-              ✓ Cookies de Publicidade: Usados para oferecer publicidade mais
-              direcionada.
-            </li>
-          </ul>
-          <span className="mt-8 text-sm font-semibold">
-            Ao aceitar, você concorda com o uso de todos os cookies mencionados.
-            Para mais informações, visite nossa Política de Privacidade.
-          </span>
-          <DialogClose className="mt-4 rounded-lg bg-gray-300 px-4 py-2 text-black hover:bg-gray-400">
-            Fechar
-          </DialogClose>
-        </span>
-      </DialogContent>
-    </Dialog>
+          <div className="cookie-actions">
+            <button
+              type="button"
+              onClick={() => setDetails(true)}
+              className="cookie-details"
+            >
+              Saiba mais
+            </button>
+            <button type="button" onClick={() => choose(false)}>
+              Só essenciais
+            </button>
+            <button
+              type="button"
+              className="cookie-accept"
+              onClick={() => choose(true)}
+            >
+              Aceitar
+            </button>
+          </div>
+        </aside>
+      )}
+      <Dialog open={details} onOpenChange={setDetails}>
+        <DialogContent className="privacy-dialog bg-white">
+          <button
+            type="button"
+            className="dialog-close"
+            aria-label="Fechar privacidade"
+            onClick={() => setDetails(false)}
+          >
+            <X size={20} />
+          </button>
+          <DialogTitle>Privacidade e cookies</DialogTitle>
+          <DialogDescription>
+            Como tratamos as informações durante sua visita.
+          </DialogDescription>
+          <div className="privacy-copy">
+            <h3>Dados do orçamento</h3>
+            <p>
+              Ao enviar o formulário, seu nome, e-mail, telefone, medidas e
+              mensagem são encaminhados à Tapetes & Tal pelo EmailJS para
+              atendimento e elaboração do orçamento. Você pode solicitar
+              informações ou a exclusão dos seus dados em
+              contato.tapetesetal@gmail.com.
+            </p>
+            <h3>Navegação e preferências</h3>
+            <p>
+              Salvamos sua escolha de cookies neste navegador. Com sua
+              autorização, Microsoft Clarity e Vercel Analytics são ativados
+              para medir o uso do site e melhorar a experiência. O mapa do
+              Google é carregado apenas quando solicitado. Links para WhatsApp e
+              Instagram abrem serviços externos com suas próprias políticas.
+            </p>
+            <p>
+              Preferência atual:{' '}
+              {hasAnalyticsConsent()
+                ? 'cookies de análise autorizados'
+                : 'somente essenciais'}
+              .
+            </p>
+          </div>
+          <div className="cookie-actions">
+            <button type="button" onClick={() => choose(false)}>
+              Só essenciais
+            </button>
+            <button
+              type="button"
+              className="cookie-accept"
+              onClick={() => choose(true)}
+            >
+              Aceitar análise
+            </button>
+          </div>
+        </DialogContent>
+      </Dialog>
+    </>
   )
 }
-
-export default CookieConsent
