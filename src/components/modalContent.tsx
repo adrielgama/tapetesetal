@@ -1,14 +1,13 @@
-import { useState } from 'react'
-import { formatCurrency } from '@/helpers/formatCurrency'
+import { useRef, useState } from 'react'
 import { FormData, formSchema } from '@/helpers/schema'
 import useResultStore from '@/helpers/useResultStore'
 import useStore from '@/helpers/useStore'
-import emailjs from '@emailjs/browser'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { ArrowUpRight, Loader2, X } from 'lucide-react'
 import { useForm } from 'react-hook-form'
 import { toast } from 'sonner'
 
+import { submitQuote } from '@/lib/contact'
 import { WHATSAPP_URL } from '@/lib/site'
 
 import { DialogContent, DialogDescription, DialogTitle } from './ui/dialog'
@@ -28,6 +27,8 @@ export const ModalContent = () => {
   const { setModalOpen } = useStore()
   const { setResult, setDimensions } = useResultStore()
   const [loading, setLoading] = useState(false)
+  const websiteRef = useRef<HTMLInputElement>(null)
+  const attemptRef = useRef<{ fingerprint: string; id: string } | null>(null)
   const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
     mode: 'onTouched',
@@ -41,42 +42,28 @@ export const ModalContent = () => {
     },
   })
   const onSubmit = async (data: FormData) => {
-    const height = Number(data.height)
-    const width = Number(data.width)
-    const totalPrice = formatCurrency(((height * width) / 10000) * 710)
-    const {
-      VITE_EMAILJS_USERID: userId,
-      VITE_EMAILJS_SERVICEID: serviceId,
-      VITE_EMAILJS_TEMPLATEID: templateId,
-    } = import.meta.env
-    if (!userId || !serviceId || !templateId) {
-      toast.error('Simulador indisponível no momento.', {
-        description:
-          'Solicite seu orçamento pelo WhatsApp. Nossa equipe pode ajudar.',
-      })
-      return
+    const fingerprint = JSON.stringify(data)
+    if (attemptRef.current?.fingerprint !== fingerprint) {
+      attemptRef.current = { fingerprint, id: crypto.randomUUID() }
     }
     setLoading(true)
     try {
-      await emailjs.send(
-        serviceId,
-        templateId,
-        {
-          ...data,
-          phone: data.phone.replace(/\D/g, ''),
-          height,
-          width,
-          message: data.message || 'Nenhuma mensagem informada',
-          result: totalPrice,
-        },
-        { publicKey: userId }
+      const response = await submitQuote(
+        data,
+        attemptRef.current.id,
+        websiteRef.current?.value || ''
       )
-      setDimensions({ height, width })
-      setResult(totalPrice)
-    } catch {
+      setDimensions(response.dimensions)
+      setResult(response.formattedPrice)
+    } catch (error) {
       toast.error('Não foi possível enviar seu orçamento.', {
         description:
-          'Seus dados foram mantidos. Tente novamente ou fale conosco pelo WhatsApp.',
+          error instanceof Error &&
+          error.name !== 'AbortError' &&
+          !(error instanceof SyntaxError) &&
+          !(error instanceof TypeError)
+            ? error.message
+            : 'Não foi possível confirmar o envio. Seus dados foram mantidos; tente novamente ou fale pelo WhatsApp.',
       })
     } finally {
       setLoading(false)
@@ -113,6 +100,17 @@ export const ModalContent = () => {
       </div>
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)} noValidate>
+          <div className="contact-trap" aria-hidden="true">
+            <label htmlFor="contact-website">Website</label>
+            <input
+              id="contact-website"
+              name="website"
+              type="text"
+              ref={websiteRef}
+              tabIndex={-1}
+              autoComplete="off"
+            />
+          </div>
           <FormField
             control={form.control}
             name="name"

@@ -59,3 +59,13 @@ Após a confirmação de que a maior parte dos acessos acontece no celular, a ex
 - Validação no navegador em larguras de 320, 390 e 430 px: sem transbordamento horizontal; abertura do orçamento, validação de campos, menu e troca de aplicações conferidos.
 
 A checagem foi realizada em viewport de navegador. Teclado virtual e comportamento específico do Safari devem ser acompanhados também em aparelhos reais.
+
+## Ajustes de interação e e-mail
+
+- Legendas das aplicações separadas da área transformada dos tapetes, com espaçamento que considera a inclinação da ilustração.
+- FAQ com estado exclusivo: abrir uma pergunta fecha a anterior; clicar na pergunta aberta recolhe a resposta. Expansão e recolhimento animados, preservando a preferência por movimento reduzido.
+- EmailJS substituído por `POST /api/contact` integrado à API Resend.
+- Destinatário fixo: `adrielgama@gmail.com`; respostas direcionadas ao solicitante por `reply_to`.
+- Template responsivo compartilhado com a prévia `/teste-email/`, incluindo contatos, medidas, área, estimativa e mensagem.
+- Validação e cálculo no servidor, limite de corpo, origem permitida, honeypot, timeout e idempotência. Nenhuma chave incluída no bundle público.
+- Testes automatizados com transporte simulado: nenhum e-mail real enviado. O envio real depende de configurar `RESEND_API_KEY` e `RESEND_FROM_EMAIL` no servidor.

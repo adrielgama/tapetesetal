@@ -83,7 +83,7 @@ export default function CookieConsent() {
             <h3>Dados do orçamento</h3>
             <p>
               Ao enviar o formulário, seu nome, e-mail, telefone, medidas e
-              mensagem são encaminhados à Tapetes & Tal pelo EmailJS para
+              mensagem são encaminhados à Tapetes & Tal pelo Resend para
               atendimento e elaboração do orçamento. Você pode solicitar
               informações ou a exclusão dos seus dados em
               contato.tapetesetal@gmail.com.

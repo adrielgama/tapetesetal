@@ -685,34 +685,32 @@ h2 {
 }
 .application-visual {
   position: relative;
-  background: #dedfdb;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  overflow: hidden;
-  padding: 25px 28px;
-}
-.application-visual::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: repeating-linear-gradient(
+  background-color: #dedfdb;
+  background-image: repeating-linear-gradient(
     90deg,
     transparent,
     transparent 110px,
     #38444a0a 111px,
     #38444a0a 112px
   );
-  pointer-events: none;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 16px;
+  overflow: hidden;
+  padding: 25px 28px;
 }
+
 .visual-overline {
   font-size: 7px;
   letter-spacing: 1.4px;
   color: #616764;
 }
 .application-mat {
-  padding: 20px 8%;
+  display: grid;
+  place-items: center;
+  padding: 12% 8%;
   perspective: 800px;
+  min-width: 0;
 }
 .application-mat .brand-mat {
   width: 100%;
@@ -742,14 +740,8 @@ h2 {
   font-style: italic;
 }
 .visual-stage {
-  background: #38444a;
-}
-.visual-stage .visual-overline,
-.visual-stage .visual-caption {
-  color: #d6dbdc;
-}
-.visual-stage::after {
-  background: repeating-linear-gradient(
+  background-color: #38444a;
+  background-image: repeating-linear-gradient(
     0deg,
     transparent,
     transparent 57px,
@@ -757,6 +749,11 @@ h2 {
     #ffffff08 59px
   );
 }
+.visual-stage .visual-overline,
+.visual-stage .visual-caption {
+  color: #d6dbdc;
+}
+
 .mat-stage .mat-content {
   color: #fff;
 }
@@ -764,7 +761,7 @@ h2 {
   color: var(--orange);
 }
 .visual-office {
-  background: #e9e8e5;
+  background-color: #e9e8e5;
 }
 .mat-office .mat-content {
   color: #d6dbdc;
@@ -946,18 +943,21 @@ h2 {
 .faq-list {
   border-top: 1px solid #d6dbdc;
 }
-.faq-list details {
+.faq-item {
   border-bottom: 1px solid #d6dbdc;
 }
-.faq-list summary {
+.faq-trigger {
+  width: 100%;
+  text-align: left;
+  color: inherit;
+  font: inherit;
+  background: none;
+  border: 0;
   display: flex;
   align-items: center;
   gap: 20px;
   list-style: none;
   padding: 25px 0;
-}
-.faq-list summary::-webkit-details-marker {
-  display: none;
 }
 .faq-index {
   font-size: 9px;
@@ -974,10 +974,10 @@ h2 {
   transition: transform 0.2s;
   color: #ac521d;
 }
-.faq-list details[open] svg {
+.faq-item[data-open='true'] svg {
   transform: rotate(45deg);
 }
-.faq-list details > p {
+.faq-answer p {
   font-size: 12px;
   color: #62686b;
   line-height: 1.9;
@@ -1130,6 +1130,13 @@ h2 {
   gap: 16px;
   font-size: 8px;
   color: #737a7c;
+}
+@media (min-width: 601px) {
+  .footer-bottom {
+    /* Keep the credits clear of the fixed WhatsApp button. */
+    padding-right: 190px;
+    flex-wrap: wrap;
+  }
 }
 .whatsapp-float {
   position: fixed;
@@ -1730,7 +1737,7 @@ h2 {
     padding: 19px;
   }
   .application-mat {
-    padding: 10px 0;
+    padding: 14% 4%;
   }
   .application-mat .mat-content strong {
     font-size: 28px;
@@ -1810,11 +1817,11 @@ h2 {
   .faq-list h3 {
     font-size: 11px;
   }
-  .faq-list summary {
+  .faq-trigger {
     gap: 13px;
     padding-block: 20px;
   }
-  .faq-list details > p {
+  .faq-answer p {
     font-size: 10px;
     padding-left: 25px;
   }
@@ -2092,9 +2099,7 @@ h2 {
     padding: 22px;
   }
   .application-mat {
-    padding: 25px 25px 20px;
-    display: flex;
-    justify-content: center;
+    padding: 12% 25px;
   }
   .application-mat .brand-mat {
     max-width: 330px;
@@ -2242,14 +2247,14 @@ h2 {
   .faq-heading > .text-link {
     font-size: 14px;
   }
-  .faq-list summary {
+  .faq-trigger {
     gap: 14px;
     padding-block: 23px;
   }
   .faq-list h3 {
     font-size: 14px;
   }
-  .faq-list details > p {
+  .faq-answer p {
     font-size: 14px;
     padding-inline: 26px 10px;
   }
@@ -2608,4 +2613,36 @@ h2 {
   .quote-dialog [id$='-description'] {
     font-size: 14px;
   }
+}
+
+.faq-question {
+  flex: 1;
+}
+.faq-answer {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    grid-template-rows 320ms cubic-bezier(0.2, 0.7, 0.3, 1),
+    opacity 220ms ease,
+    visibility 320ms;
+}
+.faq-answer-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+.faq-item[data-open='true'] .faq-answer {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+}
+
+.contact-trap {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  pointer-events: none;
 }

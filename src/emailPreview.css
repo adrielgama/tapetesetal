@@ -1,0 +1,259 @@
+@font-face {
+  font-family: Inter;
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/Inter-VariableFont_slnt,wght.ttf') format('truetype');
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f6f6f4;
+  color: #1a0501;
+  font-family: Inter, Arial, sans-serif;
+}
+button,
+select {
+  font: inherit;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button,
+a,
+select {
+  touch-action: manipulation;
+}
+button {
+  cursor: pointer;
+}
+button:focus-visible,
+a:focus-visible,
+select:focus-visible {
+  outline: 2px solid #ac521d;
+  outline-offset: 4px;
+}
+.preview-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 23px 5%;
+  gap: 20px;
+  border-bottom: 1px solid #e6e7e7;
+  background: #fff;
+}
+.preview-header > a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  min-height: 44px;
+}
+.preview-header > span:first-of-type {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+.preview-header b {
+  color: #f7941d;
+}
+.preview-status {
+  font-size: 9px;
+  color: #62686b;
+  letter-spacing: 1.4px;
+}
+.preview-main {
+  max-width: 920px;
+  padding: 56px 24px;
+  margin: auto;
+}
+.preview-intro {
+  max-width: 580px;
+}
+.preview-eyebrow {
+  font-size: 10px;
+  letter-spacing: 1.7px;
+  color: #ac521d;
+}
+.preview-intro h1 {
+  font-size: 40px;
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -1.8px;
+  margin: 20px 0;
+}
+.preview-intro h1 span {
+  color: #767c7d;
+}
+.preview-intro > p:last-child {
+  font-size: 14px;
+  line-height: 1.9;
+  color: #62686b;
+}
+.preview-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  margin: 34px 0 22px;
+}
+.preview-toolbar label {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  font-size: 11px;
+  color: #62686b;
+}
+.preview-toolbar select {
+  height: 44px;
+  border: 1px solid #d6dbdc;
+  background: #fff;
+  border-radius: 3px;
+  padding: 0 13px;
+  font-size: 13px;
+  color: #38444a;
+}
+.preview-device {
+  display: flex;
+  gap: 6px;
+}
+.preview-device button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid #d6dbdc;
+  border-radius: 3px;
+  background: #fff;
+  font-size: 12px;
+  color: #62686b;
+}
+.preview-device button[aria-pressed='true'] {
+  background: #38444a;
+  border-color: #38444a;
+  color: #fff;
+}
+.mail-shell {
+  max-width: 100%;
+  width: 720px;
+  margin: auto;
+  background: white;
+  border: 1px solid #d6dbdc;
+  border-radius: 5px;
+  overflow: hidden;
+  box-shadow: 0 8px 30px #1a050108;
+}
+.mail-mobile {
+  width: 360px;
+}
+.mail-envelope {
+  display: flex;
+  gap: 14px;
+  border-bottom: 1px solid #e6e7e7;
+  padding: 22px;
+  background: white;
+  overflow-wrap: anywhere;
+}
+.mail-icon {
+  color: #ac521d;
+  flex-shrink: 0;
+  padding-top: 2px;
+}
+.mail-envelope strong {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.7;
+}
+.mail-envelope p {
+  font-size: 11px;
+  color: #727775;
+  line-height: 1.8;
+  margin: 5px 0 0;
+}
+.mail-envelope span {
+  color: #38444a;
+}
+.mail-shell iframe {
+  width: 100%;
+  height: 1510px;
+  display: block;
+  border: 0;
+  background: #f2f3f1;
+}
+.mail-mobile iframe {
+  height: 1700px;
+}
+.preview-note {
+  font-size: 11px;
+  line-height: 1.9;
+  color: #727775;
+  max-width: 600px;
+  margin: 24px auto;
+}
+.preview-page svg {
+  vertical-align: middle;
+}
+@media (max-width: 600px) {
+  .preview-header {
+    padding: 12px 20px;
+  }
+  .preview-header > a {
+    font-size: 11px;
+  }
+  .preview-header > span:first-of-type {
+    font-size: 15px;
+  }
+  .preview-status {
+    display: none;
+  }
+  .preview-main {
+    padding: 32px 12px;
+  }
+  .preview-intro {
+    padding-inline: 8px;
+  }
+  .preview-eyebrow {
+    font-size: 8px;
+  }
+  .preview-intro h1 {
+    font-size: 31px;
+    letter-spacing: -1.3px;
+  }
+  .preview-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    margin-top: 26px;
+  }
+  .preview-toolbar select {
+    font-size: 16px;
+  }
+  .preview-device {
+    justify-content: flex-end;
+  }
+  .preview-device button {
+    flex: 1;
+  }
+  .mail-envelope {
+    padding: 18px 15px;
+    gap: 10px;
+  }
+  .mail-envelope strong {
+    font-size: 12px;
+  }
+  .mail-icon {
+    display: none;
+  }
+  .mail-shell iframe {
+    height: 1740px;
+  }
+  .preview-note {
+    padding-inline: 8px;
+    font-size: 12px;
+  }
+}
