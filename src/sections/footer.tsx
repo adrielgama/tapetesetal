@@ -61,11 +61,11 @@ export const Footer = () => (
         </p>
         <p>Todos os direitos reservados.</p>
         <a
-          href="https://adrielgama.dev"
+          href="https://agmdigital.app"
           target="_blank"
           rel="noopener noreferrer"
         >
-          Desenvolvido por Adriel Gama ↗
+          Desenvolvido por AGM Digital ↗
         </a>
       </div>
     </div>
